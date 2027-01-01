@@ -42,11 +42,8 @@ services:
     envVars:
       - key: NEXT_PUBLIC_API_BASE_URL
         value: /api/v1
-      - key: BACKEND_HOST
-        fromService:
-          type: web
-          name: briefready-pratham2006-star-api
-          property: hostport
+      - key: BACKEND_URL
+        value: https://briefready-pratham2006-star-api.onrender.com
 
 databases:
   - name: briefready-pratham2006-star-db

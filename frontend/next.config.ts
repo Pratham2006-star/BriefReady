@@ -1,15 +1,15 @@
 import type { NextConfig } from "next";
 
-const backendHost = process.env.BACKEND_HOST;
+const backendUrl = process.env.BACKEND_URL?.replace(/\/+$/, "");
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   async rewrites() {
-    if (!backendHost) return [];
+    if (!backendUrl) return [];
 
     return [{
       source: "/api/v1/:path*",
-      destination: `http://${backendHost}/api/v1/:path*`,
+      destination: `${backendUrl}/api/v1/:path*`,
     }];
   },
 };
