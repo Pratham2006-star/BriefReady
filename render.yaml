@@ -1,0 +1,57 @@
+services:
+  - type: keyvalue
+    name: briefready-pratham2006-star-redis
+    region: singapore
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: briefready-pratham2006-star-api
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: cd BreifReady/ai-engine && npm ci && npm run build && cd ../backend && npm ci && npm run build
+    startCommand: cd BreifReady/backend && npm run db:migrate && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        value: https://briefready-pratham2006-star-web.onrender.com
+      - key: AUTH_COOKIE_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: briefready-pratham2006-star-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: briefready-pratham2006-star-redis
+          property: connectionString
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+
+  - type: web
+    name: briefready-pratham2006-star-web
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: cd frontend && npm ci && npm run build
+    startCommand: cd frontend && npm start
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: /api/v1
+      - key: BACKEND_HOST
+        fromService:
+          type: web
+          name: briefready-pratham2006-star-api
+          property: hostport
+
+databases:
+  - name: briefready-pratham2006-star-db
+    region: singapore
+    plan: free
+    databaseName: briefready
+    user: briefready
+    ipAllowList: []
