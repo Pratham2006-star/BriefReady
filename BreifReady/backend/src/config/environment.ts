@@ -11,7 +11,7 @@ const envSchema = z.object({
   REDIS_URL: z.string().min(1).optional(),
   AUTH_COOKIE_SECRET: z.string().min(16).default("dev-only-secret-change-in-prod"),
   GEMINI_API_KEY: z.string().optional(),
-  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
+  GEMINI_MODEL: z.string().default("gemini-3.5-flash-lite"),
   RAZORPAY_KEY_ID: z.string().optional(),
   RAZORPAY_KEY_SECRET: z.string().optional(),
   RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
