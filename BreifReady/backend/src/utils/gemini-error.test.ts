@@ -4,15 +4,14 @@ import { AppError } from "./app-error";
 import { assertGeminiApiKey, geminiProviderError } from "./gemini-error";
 
 describe("Gemini error handling", () => {
-  it("rejects a missing or malformed API key with an actionable configuration error", () => {
+  it("rejects a missing key but accepts authorization keys without assuming a key format", () => {
     assert.throws(
       () => assertGeminiApiKey(undefined, "analysis"),
       (error: unknown) => error instanceof AppError && error.code === "GEMINI_NOT_CONFIGURED"
     );
-    assert.throws(
-      () => assertGeminiApiKey("not-a-google-api-key", "completion"),
-      (error: unknown) => error instanceof AppError && error.code === "INVALID_GEMINI_API_KEY"
-    );
+    assert.throws(() => assertGeminiApiKey("   ", "completion"), AppError);
+    assert.doesNotThrow(() => assertGeminiApiKey("AQ.example-authorization-key", "analysis"));
+    assert.doesNotThrow(() => assertGeminiApiKey(`AIza${"A".repeat(32)}`, "completion"));
   });
 
   it("maps provider access errors without exposing credentials and states no charge", () => {

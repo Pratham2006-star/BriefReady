@@ -4,18 +4,11 @@ export type GeminiOperation = "analysis" | "completion";
 
 export function assertGeminiApiKey(apiKey: string | undefined, operation: GeminiOperation): asserts apiKey is string {
   const noCharge = operation === "completion" ? " No tokens were charged." : " No analysis tokens were charged.";
-  if (!apiKey) {
+  if (!apiKey?.trim()) {
     throw new AppError(
       `GEMINI_API_KEY is missing. Add a Google AI Studio key to backend/.env.${noCharge}`,
       503,
       "GEMINI_NOT_CONFIGURED"
-    );
-  }
-  if (!/^AIza[0-9A-Za-z_-]{30,}$/.test(apiKey.trim())) {
-    throw new AppError(
-      `GEMINI_API_KEY does not look like a Google AI Studio API key. Replace it in backend/.env.${noCharge}`,
-      503,
-      "INVALID_GEMINI_API_KEY"
     );
   }
 }
