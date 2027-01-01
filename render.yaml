@@ -10,7 +10,7 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: cd BreifReady/ai-engine && npm ci && npm run build && cd ../backend && npm ci && npm run build
+    buildCommand: cd BreifReady/ai-engine && npm ci --include=dev && npm run build && cd ../backend && npm ci --include=dev && npm run build
     startCommand: cd BreifReady/backend && npm run db:migrate && npm start
     healthCheckPath: /health
     envVars:
@@ -37,7 +37,7 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: cd frontend && npm ci && npm run build
+    buildCommand: cd frontend && npm ci --include=dev && npm run build
     startCommand: cd frontend && npm start
     envVars:
       - key: NEXT_PUBLIC_API_BASE_URL
